@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="-4 -16 200 200">
+  <title>Delta Dots</title>
+  <g transform="translate(29 -8) scale(1.32)">
+  <path fill-rule="evenodd" d="M4 64
+    C7 53 24 46 35 31 C45 17 48 7 58 7
+    C68 7 67 25 76 37 C85 49 96 51 96 60
+    C96 68 85 66 78 65 C68 63 64 70 58 73
+    C46 79 31 76 26 84 C33 79 47 85 62 79
+    C72 75 82 73 85 79 C89 88 75 94 60 93
+    C69 91 76 87 75 85 C73 82 57 93 34 92
+    C15 91 13 78 27 72 C34 69 39 69 42 65
+    C45 60 38 58 32 61 C20 67 0 78 4 64 Z
+    M34 48 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0
+    M56 44 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>
+  <path d="M21 11 Q23 21 32 22 Q23 24 21 34 Q19 24 10 23 Q19 21 21 11Z"/>
+  <circle cx="83" cy="20" r="5"/>
+  <circle cx="93" cy="31" r="3"/>
+  </g>
+  <g transform="translate(5 121) rotate(-6 70 22) skewX(-7)" fill="none" stroke="black" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 3 Q5 17 7 30 M4 5 C34 -6 28 31 7 30"/>
+    <path d="M44 10 C29 4 24 36 44 25 M31 18 L41 17"/>
+    <path d="M51 3 Q48 14 50 27 L61 25"/>
+    <path d="M59 9 L78 6 M69 9 L68 27"/>
+    <path d="M78 28 Q82 12 88 8 Q91 8 94 28 M82 21 L94 20"/>
+    <path d="M104 4 L104 30 M101 6 C132 -6 126 32 104 30"/>
+    <path d="M139 9 C127 8 125 32 137 29 C147 27 148 9 139 9Z"/>
+    <path d="M150 10 L165 8 M158 10 L157 29"/>
+    <path d="M185 10 C177 4 164 15 176 19 C190 24 176 34 168 28"/>
+  </g>
+</svg>

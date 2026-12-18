@@ -1,0 +1,10 @@
+Clock 1.0 Clock.qml
+LoginBox 1.0 LoginBox.qml
+PowerMenu 1.0 PowerMenu.qml
+LiquidNotchPowerMenu 1.0 LiquidNotchPowerMenu.qml
+SessionMenu 1.0 SessionMenu.qml
+ScreenCorners 1.0 ScreenCorners.qml
+ScreenFrame 1.0 ScreenFrame.qml
+BatteryPill 1.0 BatteryPill.qml
+ActionGrid 1.0 ActionGrid.qml
+Icons 1.0 Icons.qml

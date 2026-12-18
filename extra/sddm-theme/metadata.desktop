@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Ambxst
+Description=SDDM theme consistent with the Ambxst Quickshell design language
+Author=Axenide / Ambxst
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/Axenide/Ambxst
+Screenshot=assets/background.jpg
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=ambxst
+Theme-API=2.0

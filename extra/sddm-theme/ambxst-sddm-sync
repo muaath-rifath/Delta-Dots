@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""
+Ambxst SDDM Theme Synchronizer
+Synchronizes wallpaper, Matugen color palette, and light/dark mode
+from Ambxst to the installed SDDM theme without requiring sudo.
+"""
+import os
+import sys
+import json
+import shutil
+
+HOME = os.path.expanduser("~")
+SDDM_THEME_DIR = "/usr/share/sddm/themes/ambxst"
+LOCAL_THEME_DIR = os.path.join(HOME, "Projects/Delta/ambxst-sddm-theme")
+COLORS_FILE = os.path.join(HOME, ".cache/ambxst/colors.json")
+WALLPAPERS_FILE = os.path.join(HOME, ".cache/ambxst/wallpapers.json")
+CONFIG_THEME_FILE = os.path.join(HOME, ".config/ambxst/config/theme.json")
+
+def sync_theme(theme_path):
+    if not os.path.exists(theme_path):
+        return False
+
+    conf_file = os.path.join(theme_path, "theme.conf")
+    assets_dir = os.path.join(theme_path, "assets")
+    os.makedirs(assets_dir, exist_ok=True)
+
+    # 1. Sync Wallpaper
+    if os.path.exists(WALLPAPERS_FILE):
+        try:
+            with open(WALLPAPERS_FILE, "r") as f:
+                wall_data = json.load(f)
+            current_wall = wall_data.get("currentWall")
+            if current_wall and os.path.exists(current_wall):
+                dest_wall = os.path.join(assets_dir, "background.jpg")
+                shutil.copy2(current_wall, dest_wall)
+                print(f"[SDDM-Sync] Copied active wallpaper: {current_wall}")
+        except Exception as e:
+            print(f"[SDDM-Sync] Error syncing wallpaper: {e}", file=sys.stderr)
+
+    # 2. Sync Colors
+    colors = {}
+    if os.path.exists(COLORS_FILE):
+        try:
+            with open(COLORS_FILE, "r") as f:
+                colors = json.load(f)
+        except Exception as e:
+            print(f"[SDDM-Sync] Error reading colors: {e}", file=sys.stderr)
+
+    # 3. Check Light Mode
+    light_mode = False
+    if os.path.exists(CONFIG_THEME_FILE):
+        try:
+            with open(CONFIG_THEME_FILE, "r") as f:
+                theme_cfg = json.load(f)
+                light_mode = theme_cfg.get("lightMode", False)
+        except Exception as e:
+            pass
+
+    if not os.path.exists(conf_file):
+        return False
+
+    try:
+        with open(conf_file, "r") as f:
+            lines = f.readlines()
+
+        new_lines = []
+        for line in lines:
+            if line.startswith("BackgroundColor="):
+                val = colors.get("background", "#0a0e0c")
+                new_lines.append(f'BackgroundColor="{val}"\n')
+            elif line.startswith("SurfaceColor="):
+                val = colors.get("surface", "#0f1512")
+                new_lines.append(f'SurfaceColor="{val}"\n')
+            elif line.startswith("SurfaceContainerColor="):
+                val = colors.get("surfaceContainer", "#18201b")
+                new_lines.append(f'SurfaceContainerColor="{val}"\n')
+            elif line.startswith("SurfaceBrightColor="):
+                val = colors.get("surfaceBright", "#353b37")
+                new_lines.append(f'SurfaceBrightColor="{val}"\n')
+            elif line.startswith("PrimaryColor="):
+                val = colors.get("primary", "#8cd5b4")
+                new_lines.append(f'PrimaryColor="{val}"\n')
+            elif line.startswith("PrimaryFixedColor="):
+                val = colors.get("primaryFixed", "#a7f2cf")
+                new_lines.append(f'PrimaryFixedColor="{val}"\n')
+            elif line.startswith("PrimaryFixedDimColor="):
+                val = colors.get("primaryFixedDim", "#8cd5b4")
+                new_lines.append(f'PrimaryFixedDimColor="{val}"\n')
+            elif line.startswith("TextColor="):
+                val = colors.get("overBackground", "#dee4de") if not light_mode else "#1a221d"
+                new_lines.append(f'TextColor="{val}"\n')
+            elif line.startswith("TextDimColor="):
+                val = colors.get("outline", "#8a938d")
+                new_lines.append(f'TextDimColor="{val}"\n')
+            elif line.startswith("ErrorColor="):
+                val = colors.get("error", "#ffb4ab")
+                new_lines.append(f'ErrorColor="{val}"\n')
+            elif line.startswith("ErrorContainerColor="):
+                val = colors.get("errorContainer", "#93000a")
+                new_lines.append(f'ErrorContainerColor="{val}"\n')
+            elif line.startswith("DimOpacity="):
+                val = "0.20" if light_mode else "0.35"
+                new_lines.append(f'DimOpacity="{val}"\n')
+            else:
+                new_lines.append(line)
+
+        with open(conf_file, "w") as f:
+            f.writelines(new_lines)
+        print(f"[SDDM-Sync] Updated color scheme in {conf_file}")
+        return True
+    except Exception as e:
+        print(f"[SDDM-Sync] Error updating {conf_file}: {e}", file=sys.stderr)
+        return False
+
+def main():
+    print("=== Ambxst SDDM Dynamic Synchronizer ===")
+    updated_any = False
+    if os.path.exists(SDDM_THEME_DIR):
+        if sync_theme(SDDM_THEME_DIR):
+            updated_any = True
+    if os.path.exists(LOCAL_THEME_DIR):
+        sync_theme(LOCAL_THEME_DIR)
+    
+    if updated_any:
+        print(" Successfully synced active Ambxst styling to SDDM!")
+    else:
+        print("Note: /usr/share/sddm/themes/ambxst not found. Theme may not be installed yet.")
+
+if __name__ == "__main__":
+    main()
